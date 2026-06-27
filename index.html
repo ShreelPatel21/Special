@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Always With You, Srushti</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Poppins:wght@300;400;500;600&display=swap"
+  rel="stylesheet"
+/>
+
+<style>
+  /* =========================================================
+     1. TOKENS — palette, type, spacing
+     ========================================================= */
+  :root {
+    --pink: #ffd7e8;
+    --pink-deep: #ff9ec9;
+    --lavender: #dccdfb;
+    --sky: #c3e4fb;
+    --gold: #ffe6a3;
+    --gold-deep: #f3c87a;
+    --paper: #fffaf3;
+    --ink: #4d3a55;
+    --ink-soft: #7a6585;
+    --glass: rgba(255, 255, 255, 0.32);
+    --glass-border: rgba(255, 255, 255, 0.55);
+    --shadow-soft: 0 18px 40px rgba(150, 110, 160, 0.18);
+    --font-display: "Playfair Display", serif;
+    --font-script: "Dancing Script", cursive;
+    --font-body: "Poppins", sans-serif;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--ink);
+    overflow-x: hidden;
+    background: linear-gradient(
+      160deg,
+      #ffe9f1 0%,
+      #f1e3ff 28%,
+      #dff0ff 60%,
+      #fff4da 100%
+    );
+    background-size: 280% 280%;
+    animation: driftGradient 38s ease-in-out infinite;
+  }
+
+  @keyframes driftGradient {
+    0%, 100% { background-position: 0% 30%; }
+    50% { background-position: 100% 70%; }
+  }
+
+  section {
+    position: relative;
+    z-index: 2;
+    padding: 7rem 1.5rem;
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+
+  h1, h2 {
+    font-family: var(--font-display);
+    color: var(--ink);
+  }
+
+  /* a soft "breath mark" under each heading — the page's quiet,
+     recurring signature: everything here breathes slowly and gently */
+  .breath {
+    width: 64px;
+    height: 3px;
+    margin: 0.9rem auto 0;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--pink-deep), var(--gold-deep));
+    position: relative;
+  }
+  .breath::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--paper);
+    box-shadow: 0 0 10px 3px var(--pink-deep);
+    transform: translate(-50%, -50%);
+    animation: breathe 4.5s ease-in-out infinite;
+  }
+  @keyframes breathe {
+    0%, 100% { transform: translate(-50%, -50%) scale(0.85); opacity: 0.7; }
+    50% { transform: translate(-50%, -50%) scale(1.6); opacity: 1; }
+  }
+
+  .section-heading {
+    text-align: center;
+    font-weight: 600;
+    font-size: clamp(1.7rem, 4vw, 2.5rem);
+    letter-spacing: 0.3px;
+  }
+
+  .section-intro {
+    text-align: center;
+    max-width: 640px;
+    margin: 1.8rem auto 0;
+    color: var(--ink-soft);
+    font-size: 1.02rem;
+    line-height: 1.8;
+  }
+
+  /* =========================================================
+     2. AMBIENT PARTICLES — floating hearts, stars, flowers
+     ========================================================= */
+  .particles {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .particle {
+    position: absolute;
+    bottom: -8vh;
+    will-change: transform, opacity;
+    animation-name: floatUp;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    user-select: none;
+  }
+
+  .particle.dot {
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.9), rgba(255, 214, 232, 0));
+    filter: blur(1px);
+  }
+
+  @keyframes floatUp {
+    0%   { transform: translate(0, 0) rotate(0deg);   opacity: 0; }
+    8%   { opacity: var(--op, 0.8); }
+    50%  { transform: translate(var(--drift, 30px), -55vh) rotate(180deg); }
+    92%  { opacity: var(--op, 0.8); }
+    100% { transform: translate(calc(var(--drift, 30px) * 2), -115vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* =========================================================
+     3. SHARED COMPONENTS — glass cards & glow button
+     ========================================================= */
+  .glass-card {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 22px;
+    box-shadow: var(--shadow-soft);
+    padding: 1.9rem 1.7rem;
+    transition: transform 0.45s ease, box-shadow 0.45s ease;
+  }
+  .glass-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 26px 50px rgba(150, 110, 160, 0.26);
+  }
+
+  .btn-glow {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 1rem;
+    color: #5b2f4a;
+    background: linear-gradient(135deg, var(--pink-deep), var(--gold));
+    border: none;
+    padding: 0.95rem 2.3rem;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 0 0 0 rgba(255, 158, 201, 0.6), 0 14px 30px rgba(220, 130, 170, 0.35);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: pulseGlow 3.4s ease-in-out infinite;
+  }
+  .btn-glow:hover {
+    transform: translateY(-3px) scale(1.03);
+  }
+  .btn-glow:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 4px;
+  }
+  @keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255, 158, 201, 0.45), 0 14px 30px rgba(220, 130, 170, 0.3); }
+    50%      { box-shadow: 0 0 24px 6px rgba(255, 158, 201, 0.45), 0 14px 30px rgba(220, 130, 170, 0.3); }
+  }
+
+  /* scroll-reveal: elements fade & rise into place once, on entry */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+  .reveal.from-left  { transform: translate(-34px, 10px); }
+  .reveal.from-right { transform: translate(34px, 10px); }
+  .reveal.visible {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+
+  /* =========================================================
+     4. HERO
+     ========================================================= */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding-top: 4rem;
+  }
+
+  .halo {
+    position: absolute;
+    top: 14%;
+    width: 420px;
+    height: 420px;
+    max-width: 80vw;
+    max-height: 80vw;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 230, 163, 0.55), rgba(255, 215, 232, 0.25) 55%, transparent 75%);
+    filter: blur(6px);
+    animation: breathe-halo 6s ease-in-out infinite;
+    z-index: 0;
+  }
+  @keyframes breathe-halo {
+    0%, 100% { transform: scale(0.92); opacity: 0.75; }
+    50%      { transform: scale(1.08); opacity: 1; }
+  }
+
+  .hero-name {
+    position: relative;
+    font-size: clamp(3rem, 11vw, 6.2rem);
+    font-weight: 600;
+    background: linear-gradient(135deg, #d96aa0, #e7a85c);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    letter-spacing: 1px;
+    text-shadow: 0 0 50px rgba(255, 214, 153, 0.35);
+  }
+
+  .tagline {
+    position: relative;
+    font-family: var(--font-script);
+    font-size: clamp(1.2rem, 3vw, 1.6rem);
+    color: #a3608a;
+    margin-top: 0.6rem;
+  }
+
+  .hero-text {
+    position: relative;
+    margin-top: 2.6rem;
+    max-width: 560px;
+    font-size: 1.08rem;
+    line-height: 2;
+  }
+  .hero-text .subtext {
+    margin-top: 1.1rem;
+    color: var(--ink-soft);
+    font-size: 0.98rem;
+  }
+
+  .hero .btn-glow {
+    position: relative;
+    margin-top: 2.6rem;
+  }
+
+  .scroll-hint {
+    position: relative;
+    margin-top: 3rem;
+    font-size: 1.3rem;
+    color: var(--ink-soft);
+    animation: bounce 2.2s ease-in-out infinite;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); opacity: 0.5; }
+    50%      { transform: translateY(8px); opacity: 1; }
+  }
+
+  /* =========================================================
+     5. PROMISE SECTION
+     ========================================================= */
+  .cards-grid {
+    margin-top: 3rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1.4rem;
+  }
+  .promise-card {
+    text-align: center;
+    font-size: 1.02rem;
+    line-height: 1.7;
+  }
+  .promise-card .icon {
+    display: block;
+    font-size: 1.6rem;
+    margin-bottom: 0.7rem;
+  }
+
+  .emotional-line {
+    margin-top: 3rem;
+    text-align: center;
+    font-family: var(--font-script);
+    font-size: clamp(1.3rem, 3vw, 1.7rem);
+    color: #a3608a;
+    max-width: 620px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.6;
+  }
+
+  /* =========================================================
+     6. THOUGHTS SECTION
+     ========================================================= */
+  .thoughts-stack {
+    margin-top: 3.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+  }
+  .thought-card {
+    max-width: 78%;
+    font-size: 1.02rem;
+    line-height: 1.85;
+  }
+  .thought-card:nth-child(odd)  { align-self: flex-start; }
+  .thought-card:nth-child(even) { align-self: flex-end; text-align: right; }
+
+  /* =========================================================
+     7. SHAYARI SECTION
+     ========================================================= */
+  .shayari-grid {
+    margin-top: 3rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+  .shayari-card {
+    position: relative;
+    font-family: var(--font-script);
+    font-size: clamp(1.15rem, 2.4vw, 1.4rem);
+    line-height: 1.65;
+    color: #6c3f63;
+    text-align: center;
+    padding-top: 2.4rem;
+  }
+  .shayari-card::before {
+    content: "❝";
+    position: absolute;
+    top: 0.6rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    color: var(--pink-deep);
+    opacity: 0.7;
+  }
+
+  /* =========================================================
+     8. LETTER SECTION
+     ========================================================= */
+  .letter-card {
+    margin-top: 3rem;
+    max-width: 680px;
+    margin-left: auto;
+    margin-right: auto;
+    background: linear-gradient(180deg, rgba(255, 250, 243, 0.55), rgba(255, 250, 243, 0.35));
+    font-size: 1.04rem;
+    line-height: 2;
+    text-align: left;
+    min-height: 380px;
+  }
+  .letter-card p {
+    margin-bottom: 1.2rem;
+  }
+  .cursor {
+    display: inline-block;
+    width: 2px;
+    background: var(--ink);
+    margin-left: 2px;
+    animation: blink 0.9s step-end infinite;
+  }
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+
+  /* =========================================================
+     9. MEMORY CARDS
+     ========================================================= */
+  .memory-grid {
+    margin-top: 3rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 1.3rem;
+  }
+  .memory-card {
+    text-align: center;
+    font-size: 0.98rem;
+    line-height: 1.7;
+    padding: 1.6rem 1.3rem;
+  }
+  .memory-card .icon {
+    display: block;
+    font-size: 1.4rem;
+    margin-bottom: 0.6rem;
+  }
+
+  /* =========================================================
+     10. COMPLIMENT GENERATOR
+     ========================================================= */
+  .compliment {
+    text-align: center;
+  }
+  .compliment-box {
+    margin: 2.2rem auto 0;
+    max-width: 520px;
+    min-height: 70px;
+    font-family: var(--font-script);
+    font-size: clamp(1.2rem, 3vw, 1.55rem);
+    color: #a3608a;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .compliment-box.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* =========================================================
+     11. FINAL SECTION
+     ========================================================= */
+  .final {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .final p {
+    font-size: 1.12rem;
+    line-height: 2.1;
+    max-width: 600px;
+  }
+  .final .final-line {
+    margin-top: 1.6rem;
+    font-family: var(--font-script);
+    font-size: clamp(1.3rem, 3.4vw, 1.8rem);
+    color: #a3608a;
+  }
+
+  .heart {
+    position: relative;
+    width: 92px;
+    height: 82px;
+    margin-bottom: 2.6rem;
+    animation: heartbeat 2.6s ease-in-out infinite;
+  }
+  .heart::before,
+  .heart::after {
+    content: "";
+    position: absolute;
+    left: 46px;
+    top: 0;
+    width: 46px;
+    height: 74px;
+    background: linear-gradient(135deg, var(--pink-deep), var(--gold));
+    border-radius: 46px 46px 0 0;
+    transform: rotate(-45deg);
+    transform-origin: 0 100%;
+    box-shadow: 0 0 35px 8px rgba(255, 158, 201, 0.55);
+  }
+  .heart::after {
+    left: 0;
+    transform: rotate(45deg);
+    transform-origin: 100% 100%;
+  }
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    14%      { transform: scale(1.12); }
+    28%      { transform: scale(1); }
+    42%      { transform: scale(1.12); }
+    70%      { transform: scale(1); }
+  }
+
+  footer {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 2rem 1rem 3rem;
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+  }
+
+  /* =========================================================
+     12. RESPONSIVE
+     ========================================================= */
+  @media (max-width: 600px) {
+    section { padding: 5rem 1.2rem; }
+    .thought-card { max-width: 100%; }
+    .thought-card:nth-child(even) { text-align: left; }
+    .letter-card { min-height: 300px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+    body { animation: none; }
+  }
+</style>
+</head>
+
+<body>
+  <div class="particles" id="particles" aria-hidden="true"></div>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="hero">
+    <div class="halo" aria-hidden="true"></div>
+    <h1 class="hero-name">Srushti</h1>
+    <p class="tagline">Some people are not just friends&hellip; they become peace for the heart.</p>
+
+    <div class="hero-text">
+      <p>
+        Dear Srushti,<br />
+        Whenever life feels heavy, just remember one thing&hellip;<br />
+        <strong>I am always with you.</strong>
+      </p>
+      <p class="subtext">
+        Not only in happy moments, but also in your silent battles, confused days,
+        and emotional nights — I will always support you.
+      </p>
+    </div>
+
+    <button class="btn-glow" id="openMessageBtn">Open My Little Message</button>
+    <div class="scroll-hint">⌄</div>
+  </section>
+
+  <!-- ============ PROMISE ============ -->
+  <section id="promise">
+    <h2 class="section-heading reveal">My Promise To You</h2>
+    <div class="breath reveal"></div>
+
+    <div class="cards-grid">
+      <div class="glass-card promise-card reveal">
+        <span class="icon">🤍</span>
+        I will support you when you feel low.
+      </div>
+      <div class="glass-card promise-card reveal">
+        <span class="icon">👂</span>
+        I will listen when you need someone.
+      </div>
+      <div class="glass-card promise-card reveal">
+        <span class="icon">😊</span>
+        I will make you smile when your mood is off.
+      </div>
+      <div class="glass-card promise-card reveal">
+        <span class="icon">✨</span>
+        I will remind you how special you are.
+      </div>
+      <div class="glass-card promise-card reveal">
+        <span class="icon">💗</span>
+        I will never let you feel alone.
+      </div>
+    </div>
+
+    <p class="emotional-line reveal">
+      "You don't need to explain your silence every time.<br />
+      Sometimes, I will understand you without words."
+    </p>
+  </section>
+
+  <!-- ============ LITTLE THOUGHTS ============ -->
+  <section id="thoughts">
+    <h2 class="section-heading reveal">Little Thoughts For You</h2>
+    <div class="breath reveal"></div>
+
+    <div class="thoughts-stack">
+      <div class="glass-card thought-card reveal from-left">
+        Some people come into life like a soft breeze&hellip; and suddenly everything
+        feels a little more peaceful. Srushti, you are one of them.
+      </div>
+      <div class="glass-card thought-card reveal from-right">
+        You may not always see your own beauty, your own strength, or your own
+        kindness&hellip; but trust me, the people who care for you notice everything.
+      </div>
+      <div class="glass-card thought-card reveal from-left">
+        Whenever your smile fades, I wish I could borrow happiness from the stars
+        and place it quietly in your heart.
+      </div>
+      <div class="glass-card thought-card reveal from-right">
+        You are not alone in this journey. Even on the days when you feel weak, I
+        will stand beside you like a silent support.
+      </div>
+      <div class="glass-card thought-card reveal from-left">
+        Your happiness matters. Your dreams matter. Your feelings matter. And yes,
+        you matter a lot.
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SHAYARI ============ -->
+  <section id="shayari">
+    <h2 class="section-heading reveal">Thodi Si Shayari, Sirf Srushti Ke Liye</h2>
+    <div class="breath reveal"></div>
+
+    <div class="shayari-grid">
+      <div class="glass-card shayari-card reveal">
+        Srushti, teri smile mein kuch toh baat hai,<br />
+        Jo normal din ko bhi special bana deti hai.<br />
+        Tu bas muskura diya kar,<br />
+        Meri duniya automatically peaceful ho jaati hai.
+      </div>
+      <div class="glass-card shayari-card reveal">
+        Teri baaton mein ek alag si softness hai,<br />
+        Teri presence mein ek alag si brightness hai.<br />
+        Pata nahi tu magic karti hai ya nahi,<br />
+        Par tere aane se mood zaroor perfect ho jaata hai.
+      </div>
+      <div class="glass-card shayari-card reveal">
+        Tu jab hasta hai na,<br />
+        Toh lagta hai jaise duniya thodi aur cute ho gayi.<br />
+        Aur sach kahu Srushti,<br />
+        Teri smile dangerous nahi&hellip; priceless hai.
+      </div>
+      <div class="glass-card shayari-card reveal">
+        Main poet toh nahi hoon,<br />
+        Par tere liye words khud beautiful ban jaate hain.<br />
+        Srushti, tu simple si hai,<br />
+        Par dil ko special feel kara jaati hai.
+      </div>
+      <div class="glass-card shayari-card reveal">
+        Life chahe kitni bhi busy ho jaaye,<br />
+        Ek baat kabhi change nahi hogi.<br />
+        Tujhe support karna, tujhe smile karana,<br />
+        Aur tere saath hamesha rehna.
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LETTER ============ -->
+  <section id="letter">
+    <h2 class="section-heading reveal">A Letter For You</h2>
+    <div class="breath reveal"></div>
+
+    <div class="glass-card letter-card reveal" id="letterCard">
+      <span id="typewriter"></span><span class="cursor" id="cursor"></span>
+    </div>
+  </section>
+
+  <!-- ============ MEMORY CARDS ============ -->
+  <section id="memory">
+    <h2 class="section-heading reveal">Things I Want You To Remember</h2>
+    <div class="breath reveal"></div>
+
+    <div class="memory-grid">
+      <div class="glass-card memory-card reveal">
+        <span class="icon">🌸</span>
+        You are stronger than your bad days.
+      </div>
+      <div class="glass-card memory-card reveal">
+        <span class="icon">😊</span>
+        Your smile can change someone's whole mood.
+      </div>
+      <div class="glass-card memory-card reveal">
+        <span class="icon">🤍</span>
+        You deserve people who care without conditions.
+      </div>
+      <div class="glass-card memory-card reveal">
+        <span class="icon">✨</span>
+        Never think you are alone.
+      </div>
+      <div class="glass-card memory-card reveal">
+        <span class="icon">🌷</span>
+        You are special in your own beautiful way.
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COMPLIMENT GENERATOR ============ -->
+  <section class="compliment" id="compliment">
+    <h2 class="section-heading reveal">Need A Little Smile?</h2>
+    <div class="breath reveal"></div>
+    <p class="section-intro reveal">Whenever the day feels dull, come back here and tap this.</p>
+
+    <button class="btn-glow reveal" id="complimentBtn" style="margin-top:2.2rem;">
+      Click When You Need A Smile
+    </button>
+    <div class="compliment-box" id="complimentBox"></div>
+  </section>
+
+  <!-- ============ FINAL ============ -->
+  <section class="final" id="final">
+    <div class="heart reveal" aria-hidden="true"></div>
+    <p class="reveal">
+      Srushti, this small website is just a little way to say&hellip;<br />
+      I am always with you.<br />
+      I will always support you.<br />
+      And I will always wish the best for you.
+    </p>
+    <p class="final-line reveal">
+      Stay happy, stay strong, and keep smiling&hellip; because your smile is beautiful.
+    </p>
+  </section>
+
+  <footer>made with care, just for you</footer>
+
+  <script>
+    /* =========================================================
+       SETUP
+       ========================================================= */
+    var prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    /* =========================================================
+       1. AMBIENT PARTICLES — soft hearts, stars, flowers, glow dots
+       ========================================================= */
+    function startParticles() {
+      var field = document.getElementById("particles");
+      var symbols = ["💗", "✨", "🌸", "🤍", "⭐", "🌷"];
+      var total = window.innerWidth < 600 ? 16 : 26;
+
+      for (var i = 0; i < total; i++) {
+        var el = document.createElement("span");
+        var useDot = Math.random() < 0.35;
+
+        if (useDot) {
+          el.className = "particle dot";
+          var size = 4 + Math.random() * 8;
+          el.style.width = size + "px";
+          el.style.height = size + "px";
+        } else {
+          el.className = "particle";
+          el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+          el.style.fontSize = 0.9 + Math.random() * 1.3 + "rem";
+        }
+
+        var left = Math.random() * 100;
+        var duration = 14 + Math.random() * 16;
+        var delay = Math.random() * -duration;
+        var drift = (Math.random() * 80 - 40).toFixed(0) + "px";
+        var opacity = (0.45 + Math.random() * 0.4).toFixed(2);
+
+        el.style.left = left + "vw";
+        el.style.setProperty("--drift", drift);
+        el.style.setProperty("--op", opacity);
+        el.style.animationDuration = duration + "s";
+        el.style.animationDelay = delay + "s";
+
+        field.appendChild(el);
+      }
+    }
+
+    /* =========================================================
+       2. SCROLL REVEAL — fade & rise elements into view once
+       ========================================================= */
+    function startScrollReveal() {
+      var items = document.querySelectorAll(".reveal");
+
+      if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+        items.forEach(function (el) {
+          el.classList.add("visible");
+        });
+        return;
+      }
+
+      var observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.15 }
+      );
+
+      items.forEach(function (el) {
+        observer.observe(el);
+      });
+    }
+
+    /* =========================================================
+       3. HERO BUTTON — smooth scroll to the next section
+       ========================================================= */
+    function startHeroButton() {
+      var btn = document.getElementById("openMessageBtn");
+      btn.addEventListener("click", function () {
+        document.getElementById("promise").scrollIntoView({ behavior: "smooth" });
+      });
+    }
+
+    /* =========================================================
+       4. TYPEWRITER LETTER — types out once the section is in view
+       ========================================================= */
+    function startLetter() {
+      var paragraphs = [
+        "Dear Srushti,",
+        "I don't know how perfectly I can express this, but I just want you to know that you are truly special.",
+        "Whenever you feel low, whenever you feel like no one understands you, whenever you feel tired from everything — just remember, I am always with you.",
+        "You don't have to be perfect. You don't have to smile every time. You don't have to hide your feelings. You can be real, you can be silent, you can be emotional — and I will still respect you the same.",
+        "I will always support your dreams, your happiness, your growth, and your smile.",
+        "And yes, your smile is honestly one of the cutest things in this world.",
+        "Always stay happy, Srushti. You deserve peace, care, respect, and endless happiness."
+      ];
+
+      var target = document.getElementById("typewriter");
+      var cursor = document.getElementById("cursor");
+      var card = document.getElementById("letterCard");
+      var hasRun = false;
+
+      function typeAll() {
+        if (hasRun) return;
+        hasRun = true;
+
+        if (prefersReducedMotion) {
+          target.innerHTML = paragraphs
+            .map(function (p) { return "<p>" + p + "</p>"; })
+            .join("");
+          return;
+        }
+
+        var pIndex = 0;
+        var cIndex = 0;
+        var currentP = document.createElement("p");
+        target.appendChild(currentP);
+
+        function typeChar() {
+          if (pIndex >= paragraphs.length) {
+            cursor.style.display = "none";
+            return;
+          }
+          var text = paragraphs[pIndex];
+
+          if (cIndex < text.length) {
+            currentP.textContent += text.charAt(cIndex);
+            cIndex++;
+            setTimeout(typeChar, 16);
+          } else {
+            pIndex++;
+            cIndex = 0;
+            if (pIndex < paragraphs.length) {
+              currentP = document.createElement("p");
+              target.appendChild(currentP);
+              setTimeout(typeChar, 280);
+            } else {
+              cursor.style.display = "none";
+            }
+          }
+        }
+        typeChar();
+      }
+
+      if (!("IntersectionObserver" in window)) {
+        typeAll();
+        return;
+      }
+
+      var observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              typeAll();
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.3 }
+      );
+      observer.observe(card);
+    }
+
+    /* =========================================================
+       5. COMPLIMENT GENERATOR
+       ========================================================= */
+    function startComplimentButton() {
+      var compliments = [
+        "Srushti, your smile is literally a mood changer.",
+        "You are more special than you think.",
+        "Your presence feels peaceful.",
+        "You deserve all the happiness.",
+        "You are cute, kind, and honestly amazing.",
+        "Never forget, someone is always cheering for you."
+      ];
+
+      var btn = document.getElementById("complimentBtn");
+      var box = document.getElementById("complimentBox");
+      var lastIndex = -1;
+
+      btn.addEventListener("click", function () {
+        var index;
+        do {
+          index = Math.floor(Math.random() * compliments.length);
+        } while (index === lastIndex && compliments.length > 1);
+        lastIndex = index;
+
+        box.classList.remove("show");
+        setTimeout(function () {
+          box.textContent = compliments[index];
+          box.classList.add("show");
+        }, 120);
+      });
+    }
+
+    /* =========================================================
+       INIT
+       ========================================================= */
+    document.addEventListener("DOMContentLoaded", function () {
+      startParticles();
+      startScrollReveal();
+      startHeroButton();
+      startLetter();
+      startComplimentButton();
+    });
+  </script>
+</body>
+</html>
